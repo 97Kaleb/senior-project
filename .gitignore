@@ -1,0 +1,81 @@
+# Build directories
+build/
+bin/
+obj/
+out/
+
+# Compiled binaries
+*.exe
+*.out
+*.app
+*.dll
+*.so
+*.dylib
+
+# Object files and libraries
+*.o
+*.obj
+*.a
+*.lib
+*.lo
+*.lai
+*.la
+
+# Debug symbols and core dumps
+*.dSYM/
+*.su
+*.idb
+*.pdb
+*.ilk
+*.exp
+*.stackdump
+core
+core.*
+
+# IDE/editor files
+.vscode/
+.idea/
+*.code-workspace
+*.user
+*.suo
+*.sln.docstates
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+Makefile
+Makefile.*
+CTestTestfile.cmake
+
+# Visual Studio / MSBuild
+.vs/
+[Bb]in/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.vcxproj.user
+*.vcxproj.filters
+*.sdf
+*.opensdf
+*.cache
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Package manager / dependency artifacts
+vendor/
+third_party/
+
+# Optional: user-specific config
+.env
