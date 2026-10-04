@@ -123,12 +123,17 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="layer.cpp" />
     <ClCompile Include="neuron.cpp" />
     <ClCompile Include="shogiNN.cpp" />
+    <ClCompile Include="testLayer.cpp" />
     <ClCompile Include="testNeuron.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="layer.h" />
     <ClInclude Include="neuron.h" />
+    <ClInclude Include="testLayer.h" />
+    <ClInclude Include="testNeuron.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
