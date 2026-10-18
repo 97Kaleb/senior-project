@@ -66,7 +66,8 @@ public:
    Layer* get_prev() const { return prev; }
    Layer* get_next() const { return next; }
    const std::vector<Neuron*>& get_neurons() const { return neurons; }
-   size_t get_num_neurons() const { return neurons.size(); }
+   size_t get_num_neurons() const { return neurons.size();  }
+   bool is_input_layer()    const { return prev == nullptr; }
    
    // Setters
    void set_next(Layer* next_layer) { next = next_layer; }
