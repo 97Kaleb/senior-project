@@ -13,6 +13,7 @@ public:
    Move(Position posFrom, Position posTo, Piece* piece) : posFrom(posFrom), posTo(posTo), piece(piece) {};
 
    // Getters
-   bool canPromote(Piece* movingPiece);
-   bool mustPromote(Piece* movingPiece);
+   bool canPromote(Piece* movingPiece = nullptr);
+   bool mustPromote(Piece* movingPiece = nullptr);
+   bool isDrop() const {return !posFrom.isValid() || (posFrom.getRow() == 9 && posFrom.getCol() == 9);}
 };

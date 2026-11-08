@@ -1,28 +1,66 @@
 #include "move.h"
 #include "piece.h"
 
+/*********************************************
+ * CAN PROMOTE
+ * Checks if the move allows optional promotion.
+ * Allowed if the piece can promote and either
+ * the origin or destination row is in the last 3 rows.
+ *********************************************/
 bool Move::canPromote(Piece* movingPiece) {
-    if (movingPiece->getIsWhite()) {
-        if (movingPiece->getCanPromote() && (posTo.getRow() == 6 || posTo.getRow() == 7 || posTo.getRow() == 8
-                                            || posFrom.getRow() == 6 || posFrom.getRow() == 7 || posFrom.getRow() == 8)) {
-            return true;
-        }
-    }
-    else {
-        if (movingPiece->getCanPromote() && (posTo.getRow() == 0 || posTo.getRow() == 1 || posTo.getRow() == 2
-                                            || posFrom.getRow() == 0 || posFrom.getRow() == 1 || posFrom.getRow() == 2)) {
-            return true;
-        }
-    }
-    return false;
+   if (movingPiece == nullptr) {
+      movingPiece = piece;
+   }
+   if (movingPiece == nullptr || !movingPiece->getCanPromote()) {
+      return false;
+   }
+
+   int toRow = posTo.getRow();
+   int fromRow = posFrom.isValid() ? posFrom.getRow() : -1;
+   if (movingPiece->getIsWhite()) {
+      return (toRow >= 6 && toRow <= 8) || (fromRow >= 6 && fromRow <= 8);
+   }
+   else {
+      return (toRow >= 0 && toRow <= 2) || (fromRow >= 0 && fromRow <= 2);
+   }
 }
 
-//bool Move::mustPromote(Piece* movingPiece) {
-//    if ((movingPiece->getIsWhite() && ((dynamic_cast<Pawn*>(movingPiece) && posTo.row == 8) || (dynamic_cast<Lance*>(movingPiece) &&
-//         posTo.row == 8) || (dynamic_cast<Knight*>(movingPiece) && (posTo.row == 8 || posTo.row == 7))))
-//        || ((!movingPiece->getIsWhite()) && ((dynamic_cast<Pawn*>(movingPiece) && posTo.row == 0) || (dynamic_cast<Lance*>(movingPiece) &&
-//         posTo.row == 0) || (dynamic_cast<Knight*>(movingPiece) && (posTo.row == 0 || posTo.row == 1))))) {
-//        return true;
-//    }
-//    return false;
-//}
+/*********************************************
+ * MUST PROMOTE
+ * Checks if promotion is mandatory.
+ * Mandatory for Pawns and Lances on the final row,
+ * and for Knights on the last 2 rows.
+ *********************************************/
+bool Move::mustPromote(Piece* movingPiece) {
+   if (movingPiece == nullptr) {
+      movingPiece = piece;
+   }
+   if (movingPiece == nullptr || !movingPiece->getCanPromote()) {
+      return false;
+   }
+
+   int toRow = posTo.getRow();
+   bool isWhite = movingPiece->getIsWhite();
+
+   bool isPawn   = (dynamic_cast<Pawn*>(movingPiece)   != nullptr);
+   bool isLance  = (dynamic_cast<Lance*>(movingPiece)  != nullptr);
+   bool isKnight = (dynamic_cast<Knight*>(movingPiece) != nullptr);
+
+   if (isWhite) {
+      if ((isPawn || isLance) && toRow == 8) {
+         return true;
+      }
+      if (isKnight && (toRow == 7 || toRow == 8)) {
+         return true;
+      }
+   }
+   else {
+      if ((isPawn || isLance) && toRow == 0) {
+         return true;
+      }
+      if (isKnight && (toRow == 0 || toRow == 1)) {
+         return true;
+      }
+   }
+   return false;
+}
