@@ -11,7 +11,9 @@ bool Move::canPromote(Piece* movingPiece) {
    if (movingPiece == nullptr) {
       movingPiece = piece;
    }
-   if (movingPiece == nullptr || !movingPiece->getCanPromote()) {
+   if (movingPiece == nullptr || !movingPiece->getCanPromote() || movingPiece->getIsPromoted() || 
+                                 movingPiece->getSymbol() == " B K " || movingPiece->getSymbol() == " W K " || 
+                                 movingPiece->getSymbol() == " B G " || movingPiece->getSymbol() == " W G ") {
       return false;
    }
 

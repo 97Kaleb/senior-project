@@ -7,14 +7,13 @@
 ********************************************/
 std::vector<double> Layer::activate(const std::vector<double>& inputs) {
    if (is_input_layer()) {
-      // Input layer
       assert(inputs.size() == get_num_neurons());
+      save_output(inputs);
       return inputs;
    }
-
-   // Hidden/output layer
+   bool isOutput = is_output_layer();
    for (size_t n = 0; n < get_num_neurons(); ++n) {
-      output[n] = neurons[n]->activate(inputs);
+      output[n] = neurons[n]->activate(inputs, isOutput);
    }
    save_output(output);
    return output;

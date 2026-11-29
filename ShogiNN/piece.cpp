@@ -188,14 +188,14 @@ std::list<Move> Gold::getMoves(std::list<Move> moves, Board& b)
    std::array<std::array<int, 2>, 6> adj =
       getIsWhite()
       ? std::array<std::array<int, 2>, 6>{{
-         {-1, -1}, {-1, 0 }, {-1, 1 },
-         { 0, -1},           { 0, 1 },
-                   { 1, 0 }
-      }}
-      : std::array<std::array<int, 2>, 6>{{
                    {-1, 0 },
          { 0, -1},           { 0, 1 },
          { 1, -1}, { 1, 0 }, { 1, 1 }
+      }}
+      : std::array<std::array<int, 2>, 6>{{
+         {-1, -1}, {-1, 0 }, {-1, 1 },
+         { 0, -1},           { 0, 1 },
+                   { 1, 0 }
       }};
    for (int a = 0; a < 6; ++a) {
       Position newPos(row + adj[a][0], col + adj[a][1]);
@@ -219,14 +219,14 @@ std::list<Move> Silver::getMoves(std::list<Move> moves, Board& b)
    std::array<std::array<int, 2>, 5> adj =
       getIsWhite()
       ? std::array<std::array<int, 2>, 5>{{
-         {-1, -1}, {-1, 0 }, {-1, 1 },
-
-         { 1, -1},           { 1, 1 }
-      }}
-      : std::array<std::array<int, 2>, 5>{{
          {-1, -1},           {-1, 1 },
          
          { 1, -1}, { 1, 0 }, { 1, 1 }
+      }}
+      : std::array<std::array<int, 2>, 5>{{
+         {-1, -1}, {-1, 0 }, {-1, 1 },
+
+         { 1, -1},           { 1, 1 }
       }};
    for (int a = 0; a < 5; ++a) {
       Position newPos(row + adj[a][0], col + adj[a][1]);
@@ -250,10 +250,10 @@ std::list<Move> Knight::getMoves(std::list<Move> moves, Board& b)
    std::array<std::array<int, 2>, 2> adj =
       getIsWhite()
       ? std::array<std::array<int, 2>, 2>{{
-         {-2, -1}, {-2, 1 }
+         {2, -1}, {2, 1 }
          }}
       : std::array<std::array<int, 2>, 2>{ {
-         { 2, -1}, { 2, 1 }
+         {-2, -1}, {-2, 1 }
       }};
    for (int a = 0; a < 2; ++a) {
       Position newPos(row + adj[a][0], col + adj[a][1]);
@@ -273,10 +273,10 @@ std::list<Move> Knight::getMoves(std::list<Move> moves, Board& b)
 std::list<Move> Lance::getMoves(std::list<Move> moves, Board& b)
 {
    if (getIsWhite()) {
-      slide(getPosition(), b, moves, -1, 0); // Slide up
+      slide(getPosition(), b, moves, 1, 0); // Slide up
    }
    else {
-      slide(getPosition(), b, moves, 1, 0); // Slide down
+      slide(getPosition(), b, moves, -1, 0); // Slide down
    }
    return moves;
 }
@@ -347,14 +347,14 @@ std::list<Move> PromotedSilver::getMoves(std::list<Move> moves, Board& b)
    std::array<std::array<int, 2>, 6> adj =
       getIsWhite()
       ? std::array<std::array<int, 2>, 6>{{
-         {-1, -1}, {-1, 0 }, {-1, 1 },
-         { 0, -1},           { 0, 1 },
-                   { 1, 0 }
-      }}
-      : std::array<std::array<int, 2>, 6>{{
                    {-1, 0 },
          { 0, -1},           { 0, 1 },
          { 1, -1}, { 1, 0 }, { 1, 1 }
+      }}
+      : std::array<std::array<int, 2>, 6>{{
+         {-1, -1}, {-1, 0 }, {-1, 1 },
+         { 0, -1},           { 0, 1 },
+                   { 1, 0 }
       }};
    for (int a = 0; a < 6; ++a) {
       Position newPos(row + adj[a][0], col + adj[a][1]);
@@ -378,14 +378,14 @@ std::list<Move> PromotedKnight::getMoves(std::list<Move> moves, Board& b)
    std::array<std::array<int, 2>, 6> adj =
       getIsWhite()
       ? std::array<std::array<int, 2>, 6>{{
-         {-1, -1}, {-1, 0 }, {-1, 1 },
-         { 0, -1},           { 0, 1 },
-                   { 1, 0 }
-      }}
-      : std::array<std::array<int, 2>, 6>{{
                    {-1, 0 },
          { 0, -1},           { 0, 1 },
          { 1, -1}, { 1, 0 }, { 1, 1 }
+      }}
+      : std::array<std::array<int, 2>, 6>{{
+         {-1, -1}, {-1, 0 }, {-1, 1 },
+         { 0, -1},           { 0, 1 },
+                   { 1, 0 }
       }};
    for (int a = 0; a < 6; ++a) {
       Position newPos(row + adj[a][0], col + adj[a][1]);
@@ -409,14 +409,14 @@ std::list<Move> PromotedLance::getMoves(std::list<Move> moves, Board& b)
    std::array<std::array<int, 2>, 6> adj =
       getIsWhite()
       ? std::array<std::array<int, 2>, 6>{{
-         {-1, -1}, {-1, 0 }, {-1, 1 },
-         { 0, -1},           { 0, 1 },
-                   { 1, 0 }
-      }}
-      : std::array<std::array<int, 2>, 6>{{
                    {-1, 0 },
          { 0, -1},           { 0, 1 },
          { 1, -1}, { 1, 0 }, { 1, 1 }
+      }}
+      : std::array<std::array<int, 2>, 6>{{
+         {-1, -1}, {-1, 0 }, {-1, 1 },
+         { 0, -1},           { 0, 1 },
+                   { 1, 0 }
       }};
    for (int a = 0; a < 6; ++a) {
       Position newPos(row + adj[a][0], col + adj[a][1]);
@@ -492,14 +492,14 @@ std::list<Move> Tokin::getMoves(std::list<Move> moves, Board& b)
    std::array<std::array<int, 2>, 6> adj =
       getIsWhite()
       ? std::array<std::array<int, 2>, 6>{{
-         {-1, -1}, {-1, 0 }, {-1, 1 },
-         { 0, -1},           { 0, 1 },
-                   { 1, 0 }
-      }}
-      : std::array<std::array<int, 2>, 6>{{
                    {-1, 0 },
          { 0, -1},           { 0, 1 },
          { 1, -1}, { 1, 0 }, { 1, 1 }
+      }}
+      : std::array<std::array<int, 2>, 6>{{
+         {-1, -1}, {-1, 0 }, {-1, 1 },
+         { 0, -1},           { 0, 1 },
+                   { 1, 0 }
       }};
    for (int a = 0; a < 6; ++a) {
       Position newPos(row + adj[a][0], col + adj[a][1]);

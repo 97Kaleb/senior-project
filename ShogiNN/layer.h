@@ -40,7 +40,7 @@ public:
       neurons.resize(num_neurons);
       output.resize(num_neurons);
       for (size_t n = 0; n < num_neurons; ++n) {
-         neurons[n] = new Neuron(0); // Need to figure out how to handle input recognition for the input layer
+         neurons[n] = new Neuron(0);
       }
    }
    Layer(size_t num_neurons, const std::vector<double>& biases) {
@@ -48,7 +48,7 @@ public:
       neurons.resize(num_neurons);
       output.resize(num_neurons);
       for (size_t n = 0; n < num_neurons; ++n) {
-         neurons[n] = new Neuron(0, biases[n]); // Need to figure out how to handle input recognition for the input layer
+         neurons[n] = new Neuron(0, biases[n]);
       }
    }
    // Destructor
@@ -68,6 +68,7 @@ public:
    const std::vector<Neuron*>& get_neurons() const { return neurons; }
    size_t get_num_neurons() const { return neurons.size();  }
    bool is_input_layer()    const { return prev == nullptr; }
+   bool is_output_layer()   const { return next == nullptr; }
    
    // Setters
    void set_next(Layer* next_layer) { next = next_layer; }

@@ -29,17 +29,18 @@ public:
    virtual ~Piece() = default;
 
    // Getters
-   int getId() const { return id; }
+   int getId() const       { return id;  }
    Position& getPosition() { return pos; }
-   std::string getSymbol() const { return symbol; }
-   bool getIsWhite() const { return isWhite; }
-   virtual bool isEmpty() const { return false; }
+   std::string getSymbol() const { return symbol;  }
+   bool getIsWhite()       const { return isWhite; }
+   virtual bool isEmpty()  const   { return false; }
    bool getCanPromote() const { return canPromote; }
    bool getIsPromoted() const { return isPromoted; }
+   virtual double getValue() const   { return 0.0; }
    virtual std::list<Move> getMoves(std::list<Move> moves, Board& b) = 0;
 
    // Setters
-   void setId(int newId) { id = newId; }
+   void setId(int newId)            { id = newId;  }
    virtual Piece* demote(Board& b)  { return this; }
    virtual Piece* promote(Board& b) { return this; }
    void setPosition(Position position) { pos = position; }
@@ -110,6 +111,7 @@ public:
    }
    // Getters
    virtual std::list<Move> getMoves(std::list<Move> moves, Board& b) override;
+   virtual double getValue() const override { return 6.0; }
 };
 
 /*********************************************
@@ -127,6 +129,7 @@ public:
    // Getters
    virtual std::list<Move> getMoves(std::list<Move> moves, Board& b) override;
    virtual Piece* promote(Board& b) override;
+   virtual double getValue() const override { return 5.0; }
 };
 
 /*********************************************
@@ -144,6 +147,7 @@ public:
    // Getters
    virtual std::list<Move> getMoves(std::list<Move> moves, Board& b) override;
    virtual Piece* promote(Board& b) override;
+   virtual double getValue() const override { return 4.0; }
 };
 
 /*********************************************
@@ -161,6 +165,7 @@ public:
    // Getters
    virtual std::list<Move> getMoves(std::list<Move> moves, Board& b) override;
    virtual Piece* promote(Board& b) override;
+   virtual double getValue() const override { return 3.5; }
 };
 
 /*********************************************
@@ -178,6 +183,7 @@ public:
    // Getters
    virtual std::list<Move> getMoves(std::list<Move> moves, Board& b) override;
    virtual Piece* promote(Board& b) override;
+   virtual double getValue() const override { return 8.0; }
 };
 
 /*********************************************
@@ -195,6 +201,7 @@ public:
    // Getters
    virtual std::list<Move> getMoves(std::list<Move> moves, Board& b) override;
    virtual Piece* promote(Board& b) override;
+   virtual double getValue() const override { return 10.0; }
 };
 
 /*********************************************
@@ -212,6 +219,7 @@ public:
    // Getters
    virtual std::list<Move> getMoves(std::list<Move> moves, Board& b) override;
    virtual Piece* promote(Board& b) override;
+   virtual double getValue() const override { return 1.0; }
 };
 
 /*********************************************
@@ -228,11 +236,12 @@ public:
       : Piece(isWhite, true, pos, id)
    {
       // symbol = u8"成銀";
-      symbol = getIsWhite() ? " W+S" : " B+S";
+      symbol = getIsWhite() ? " W+S " : " B+S ";
    }
    // Getters
    virtual std::list<Move> getMoves(std::list<Move> moves, Board& b) override;
    virtual Piece* demote(Board& b) override;
+   virtual double getValue() const override { return 5.5; }
 };
 
 /*********************************************
@@ -245,11 +254,12 @@ public:
       : Piece(isWhite, true, pos, id)
    {
       // symbol = u8"成桂";
-      symbol = getIsWhite() ? " W+N" : " B+N";
+      symbol = getIsWhite() ? " W+N " : " B+N ";
    }
    // Getters
    virtual std::list<Move> getMoves(std::list<Move> moves, Board& b) override;
    virtual Piece* demote(Board& b) override;
+   virtual double getValue() const override { return 5.0; }
 };
 
 /*********************************************
@@ -262,11 +272,12 @@ public:
       : Piece(isWhite, true, pos, id)
    {
       // symbol = u8"成香";
-      symbol = getIsWhite() ? " W+L" : " B+L";
+      symbol = getIsWhite() ? " W+L " : " B+L ";
    }
    // Getters
    virtual std::list<Move> getMoves(std::list<Move> moves, Board& b) override;
    virtual Piece* demote(Board& b) override;
+   virtual double getValue() const override { return 5.0; }
 };
 
 /*********************************************
@@ -279,11 +290,12 @@ public:
       : Piece(isWhite, true, pos, id)
    {
       // symbol = u8"龍馬";
-      symbol = getIsWhite() ? " W+B" : " B+B";
+      symbol = getIsWhite() ? " W+B " : " B+B ";
    }
    // Getters
    virtual std::list<Move> getMoves(std::list<Move> moves, Board& b) override;
    virtual Piece* demote(Board& b) override;
+   virtual double getValue() const override { return 10.0; }
 };
 
 /*********************************************
@@ -296,11 +308,12 @@ public:
       : Piece(isWhite, true, pos, id)
    {
       // symbol = u8"龍王';
-      symbol = getIsWhite() ? " W+R" : " B+R";
+      symbol = getIsWhite() ? " W+R " : " B+R ";
    }
    // Getters
    virtual std::list<Move> getMoves(std::list<Move> moves, Board& b) override;
    virtual Piece* demote(Board& b) override;
+   virtual double getValue() const override { return 12.0; }
 };
 
 /*********************************************
@@ -313,9 +326,10 @@ public:
       : Piece(isWhite, true, pos, id)
    {
       // symbol = u8"と金";
-      symbol = getIsWhite() ? " W+P" : " B+P";
+      symbol = getIsWhite() ? " W+P " : " B+P ";
    }
    // Getters
    virtual std::list<Move> getMoves(std::list<Move> moves, Board& b) override;
    virtual Piece* demote(Board& b) override;
+   virtual double getValue() const override { return 4.5; }
 };

@@ -409,3 +409,247 @@ bool Board::uchifuzume(const Move& move, bool isWhite) {
    move.piece->setPosition(Position(9, 9));
    return deliversCheckmate;
 }
+
+/*******************************************
+ * GET POSITION KEY
+ * Encodes the current state of the board,
+ * the pieces in hand each player's hand,
+ * and whose turn it is.
+ ********************************************/
+std::string Board::getPositionKey(bool whiteTurn) const {
+   std::string key;
+   key.reserve(256);
+
+   // On Board
+   for (int r = 0; r < 9; ++r) {
+      for (int c = 0; c < 9; ++c) {
+         Piece* p = board[r][c];
+         if (p == nullptr || p->isEmpty()) {
+            key += ".";
+         }
+         else {
+            key += p->getSymbol();
+         }
+      }
+      key += "/";
+   }
+
+   // In hand
+   std::map<std::string, int> whiteHand;
+   std::map<std::string, int> blackHand;
+   for (int i = 0; i < 40; ++i) {
+      Piece* p = pieces[i];
+      if (p != nullptr && p->getPosition().getRow() == 9 && p->getPosition().getCol() == 9) {
+         if (p->getIsWhite()) {
+            whiteHand[p->getSymbol()]++;
+         }
+         else {
+            blackHand[p->getSymbol()]++;
+         }
+      }
+   }
+
+   key += "|W:";
+   for (const auto& pair : whiteHand) {
+      key += pair.first + std::to_string(pair.second) + ";";
+   }
+   key += "|B:";
+   for (const auto& pair : blackHand) {
+      key += pair.first + std::to_string(pair.second) + ";";
+   }
+
+   return key;
+}
+
+/*******************************************
+ * RECORD CURRENT STATE
+ * Saves the current position, and updates its
+ * count.
+ ********************************************/
+void Board::recordCurrentState(bool whiteTurn) {
+   std::string key = getPositionKey(whiteTurn);
+   positionHistory.push_back(key);
+   positionCounts[key]++;
+}
+
+/*******************************************
+ * GET REPETITION COUNT
+ * Returns how many times a position has
+ * occurred in the current game.
+ ********************************************/
+int Board::getRepetitionCount(bool whiteTurn) const {
+   std::string key = getPositionKey(whiteTurn);
+   auto it = positionCounts.find(key);
+   if (it != positionCounts.end()) {
+      return it->second;
+   }
+   return 0;
+}
+
+/*******************************************
+ * IS SENNICHITE
+ * A game state cannot legally be repeated 4 
+ * times.
+ ********************************************/
+bool Board::isSennichite(bool whiteTurn) const {
+   return getRepetitionCount(whiteTurn) > 3;
+}
+
+/*******************************************
+ * GET SIMULATED POSITION KEY
+ * Constructs the key that would result from
+ * executing a move.
+ ********************************************/
+std::string Board::getSimulatedPositionKey(const Move& move, bool isWhite) const {
+   Position posFrom = move.posFrom;
+   Position posTo = move.posTo;
+   Piece* movingPiece = move.piece;
+
+   if (movingPiece == nullptr || !posTo.isValid()) {
+      return "";
+   }
+
+   // Determine the moving piece's symbol after the move
+   std::string movingSymbol = movingPiece->getSymbol();
+   Move m(posFrom, posTo, movingPiece);
+   if (m.mustPromote(movingPiece)) {
+      char typeLetter = movingPiece->getSymbol()[3];
+      movingSymbol = std::string(" ") + (isWhite ? "W+" : "B+") + typeLetter;
+   }
+
+   // Encode the board
+   std::string key;
+   key.reserve(256);
+
+   for (int r = 0; r < 9; ++r) {
+      for (int c = 0; c < 9; ++c) {
+         if (r == posTo.getRow() && c == posTo.getCol()) {
+            key += movingSymbol;
+         }
+         else if (!move.isDrop() && posFrom.isValid() && r == posFrom.getRow() && c == posFrom.getCol()) {
+            key += ".";
+         }
+         else {
+            Piece* p = board[r][c];
+            if (p == nullptr || p->isEmpty()) {
+               key += ".";
+            }
+            else {
+               key += p->getSymbol();
+            }
+         }
+      }
+      key += "/";
+   }
+
+   // Add pieces in hand
+   std::map<std::string, int> whiteHand;
+   std::map<std::string, int> blackHand;
+
+   for (int i = 0; i < 40; ++i) {
+      Piece* p = pieces[i];
+      if (p != nullptr && p->getPosition().getRow() == 9 && p->getPosition().getCol() == 9) {
+         if (p->getIsWhite()) {
+            whiteHand[p->getSymbol()]++;
+         }
+         else {
+            blackHand[p->getSymbol()]++;
+         }
+      }
+   }
+
+   if (move.isDrop()) {
+      // Decrement hand counts
+      if (isWhite) {
+         whiteHand[movingPiece->getSymbol()]--;
+         if (whiteHand[movingPiece->getSymbol()] <= 0) {
+            whiteHand.erase(movingPiece->getSymbol());
+         }
+      }
+      else {
+         blackHand[movingPiece->getSymbol()]--;
+         if (blackHand[movingPiece->getSymbol()] <= 0) {
+            blackHand.erase(movingPiece->getSymbol());
+         }
+      }
+   }
+   else {
+      // Simulate capture and demotion
+      Piece* capturedPiece = board[posTo.getRow()][posTo.getCol()];
+      if (capturedPiece != nullptr && !capturedPiece->isEmpty()) {
+         char capLetter = capturedPiece->getSymbol()[3];
+         std::string handSymbol = std::string(" ") + (isWhite ? "W " : "B ") + capLetter + " ";
+         if (isWhite) {
+            whiteHand[handSymbol]++;
+         }
+         else {
+            blackHand[handSymbol]++;
+         }
+      }
+   }
+
+   key += "|W:";
+   for (const auto& pair : whiteHand) {
+      key += pair.first + std::to_string(pair.second) + ";";
+   }
+   key += "|B:";
+   for (const auto& pair : blackHand) {
+      key += pair.first + std::to_string(pair.second) + ";";
+   }
+
+   return key;
+}
+
+/*******************************************
+ * GET MOVE REPETITION COUNT
+ * Returns how many times the state resulting
+ * from a move has already been recorded.
+ ********************************************/
+int Board::getMoveRepetitionCount(const Move& move, bool isWhite) const {
+   std::string nextKey = getSimulatedPositionKey(move, isWhite);
+   if (nextKey.empty()) {
+      return 0;
+   }
+   auto it = positionCounts.find(nextKey);
+   if (it != positionCounts.end()) {
+      return it->second;
+   }
+   return 0;
+}
+
+/*******************************************
+ * WOULD CAUSE REPETITION
+ * Checks if a candidate move leads to a state
+ * seen a given number of times.
+ ********************************************/
+bool Board::wouldCauseRepetition(const Move& move, bool isWhite, int threshold) const {
+   return getMoveRepetitionCount(move, isWhite) >= threshold;
+}
+
+/*******************************************
+ * CLEAR HISTORY
+ * Deletes the move history after a game.
+ ********************************************/
+void Board::clearHistory() {
+   positionHistory.clear();
+   positionCounts.clear();
+}
+
+/*********************************************
+ * GET MATERIAL
+ * Calculates (arbitrary) piece values. These
+ * values are used to reward and punish 
+ * captures and trades.
+ *********************************************/
+double Board::getMaterial(bool isWhite) const {
+   double total = 0.0;
+   for (int i = 0; i < 40; ++i) {
+      if (pieces[i] && pieces[i]->getIsWhite() == isWhite) {
+         total += pieces[i]->getValue();
+      }
+   }
+   return total;
+}
+double Board::getMaterialBalance(bool isWhite) const {
+   return getMaterial(isWhite) - getMaterial(!isWhite);
+}
