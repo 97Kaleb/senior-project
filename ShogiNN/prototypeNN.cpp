@@ -65,16 +65,22 @@ PrototypeNN::PrototypeNN(const std::string& filename) {
       Layer* hiddenLayer1 = new Layer(inputLayer, 512);
       Layer* hiddenLayer2 = new Layer(hiddenLayer1, 256);
       Layer* hiddenLayer3 = new Layer(hiddenLayer2, 128);
-      Layer* outputLayer = new Layer(hiddenLayer3, 64);
+      Layer* hiddenLayer4 = new Layer(hiddenLayer3, 64);
+      Layer* outputLayer = new Layer(hiddenLayer4, 59);
+
       inputLayer->set_next(hiddenLayer1);
       hiddenLayer1->set_next(hiddenLayer2);
       hiddenLayer2->set_next(hiddenLayer3);
-      hiddenLayer3->set_next(outputLayer);
+      hiddenLayer3->set_next(hiddenLayer4);
+      hiddenLayer4->set_next(outputLayer);
+
       layers.push_back(inputLayer);
       layers.push_back(hiddenLayer1);
       layers.push_back(hiddenLayer2);
       layers.push_back(hiddenLayer3);
+      layers.push_back(hiddenLayer4);
       layers.push_back(outputLayer);
+
       initialize_random_weights();
    }
 }
@@ -261,7 +267,7 @@ bool PrototypeNN::loadWeights(const std::string& filename) {
    }
    // Read topology
    size_t numLayers = 0;
-   if (!(file >> numLayers) || numLayers < 2) {
+   if (!(file >> numLayers)) {
       std::cerr << "[ERROR] Invalid layer count in file: " << numLayers << "\n";
       return false;
    }

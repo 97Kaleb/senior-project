@@ -274,14 +274,13 @@ void playUserVsNet(PrototypeNN& nn) {
       double matBefore = board.getMaterialBalance(whiteTurn);
 
       if (isUserTurn) {
-         // user's turn
          bool moveValid = false;
          while (!moveValid) {
             std::cout << "\nEnter move:\n"
-               << " • Format: 'fromRow fromCol toRow toCol' (e.g., '6 4 5 4')\n"
-               << " • Type 'd' to drop a captured piece\n"
-               << " • Type 'moves' to show all legal moves\n"
-               << " • Type 'q' to forfeit\n"
+               << "Format: 'fromRow fromCol toRow toCol' (e.g., '6 4 5 4')\n"
+               << "Type 'd' to drop a captured piece\n"
+               << "Type 'm' to show all legal moves\n"
+               << "Type 'q' to forfeit\n"
                << " >> ";
             std::string cmd;
             if (!(std::cin >> cmd)) return;
@@ -292,7 +291,7 @@ void playUserVsNet(PrototypeNN& nn) {
                reason = "User forfeited";
                break;
             }
-            else if (cmd == "moves" || cmd == "m") {
+            else if (cmd == "m" || cmd == "M") {
                std::cout << "\nAvailable Legal Moves (" << legalMoves.size() << " total):\n";
                int count = 0;
                for (const auto& m : legalMoves) {
